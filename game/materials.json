@@ -1,0 +1,11 @@
+{
+"asphalt":{"name":"أسفلت","color":"#34363a","rough":0.9,"metal":0,"grip":1,"drag":0.25,"bounce":0.1,"damage":1},
+"sand":{"name":"رمل","color":"#c2a878","rough":1,"metal":0,"grip":0.55,"drag":1.3,"bounce":0,"damage":0.2},
+"grass":{"name":"عشب","color":"#5d8a45","rough":1,"metal":0,"grip":0.7,"drag":0.8,"bounce":0,"damage":0.2},
+"water":{"name":"ماء","color":"#2f7fb5","rough":0.05,"metal":0.3,"grip":0.3,"drag":3,"bounce":0,"damage":0.3},
+"concrete":{"name":"خرسانة","color":"#cfc3a8","rough":0.85,"metal":0,"grip":0.9,"drag":0.3,"bounce":0.2,"damage":1.2},
+"glass":{"name":"زجاج","color":"#6f97ad","rough":0.08,"metal":0.7,"grip":0.6,"drag":0.3,"bounce":0.3,"damage":0.8},
+"metal":{"name":"معدن","color":"#9aa0a6","rough":0.3,"metal":0.9,"grip":0.65,"drag":0.3,"bounce":0.45,"damage":1.4},
+"paint":{"name":"طلاء السيارة","color":"#c8102e","rough":0.25,"metal":0.6,"grip":0.5,"drag":0.3,"bounce":0.3,"damage":1},
+"rubber":{"name":"مطاط","color":"#101010","rough":0.95,"metal":0,"grip":1.1,"drag":0.4,"bounce":0.7,"damage":0.1}
+}
