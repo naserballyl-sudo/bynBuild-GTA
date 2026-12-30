@@ -1,15 +1,18 @@
-name: riyadh_life
-version: 2.0.0+2
+name: riyadh_real_life
+description: Riyadh open city mobile prototype
 publish_to: none
+version: 0.1.0+1
 environment:
-  sdk: ">=3.4.0 <4.0.0"
+  sdk: '>=3.3.0 <4.0.0'
 dependencies:
   flutter:
     sdk: flutter
   webview_flutter: ^4.10.0
   http: ^1.2.2
   path_provider: ^2.1.5
+  archive: ^4.0.2
+  shared_preferences: ^2.3.3
 flutter:
+  uses-material-design: true
   assets:
-    - assets/
-    - game/
+    - assets/game/

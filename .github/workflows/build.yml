@@ -1,32 +1,25 @@
-name: Build APK
-on: [push, workflow_dispatch]
+name: Build Android APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
 jobs:
-  apk:
-    runs-on: ubuntu-24.04
+  build:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with: {distribution: temurin, java-version: '17'}
+      - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: {flutter-version: '3.27.4', channel: stable}
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
       - name: Generate Android project
-        run: rm -rf android && flutter create --platforms=android . && rm -rf test
-      - name: Toolchain, permissions, name
-        run: |
-          S=android/settings.gradle
-          M=android/app/src/main/AndroidManifest.xml
-          sed -i -E 's/(id "com\.android\.application" version )"[^"]+"/\1"8.6.0"/' $S
-          sed -i -E 's/(id "org\.jetbrains\.kotlin\.android" version )"[^"]+"/\1"2.0.21"/' $S
-          sed -i -E 's/gradle-[0-9.]+-(all|bin)\.zip/gradle-8.7-all.zip/' android/gradle/wrapper/gradle-wrapper.properties
-          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' $M
-          sed -i 's|android:label="[^"]*"|android:label="حياة الرياض"|' $M
-          sed -i 's|</application>|<meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false"/>\n    </application>|' $M
-      - name: Download Three.js
-        run: curl -fL --retry 3 https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js -o assets/three.min.js
-      - name: Build APK
-        run: flutter pub get && flutter build apk --release --dart-define=UPDATE_URL=https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/game/
+        run: flutter create --platforms=android .
+      - name: Add internet permission
+        run: sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
-          name: riyadh-life-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: error
+          name: RiyadhRealLife-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
